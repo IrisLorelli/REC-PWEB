@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prontuário Eletrônico - POO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="cabecalho-prontuario"></header>
+
+    <main>
+        <section class="card">
+            <h2>Cadastro de Paciente</h2>
+            <form id="form-paciente">
+                <div class="grid-form">
+                    <input type="text" id="nome" placeholder="Nome completo" required>
+                    <input type="number" step="0.01" id="altura" placeholder="Altura (ex: 1.75)" required>
+                    <input type="number" step="0.1" id="peso" placeholder="Peso (ex: 70.5)" required>
+                    
+                    <input type="text" id="cep" placeholder="CEP (8 dígitos)" maxlength="9" required>
+                    <input type="text" id="endereco" placeholder="Endereço (preenchido via ViaCEP)" readonly>
+
+                    <select id="tipo-atendimento" required>
+                        <option value="convenio">Paciente Convênio</option>
+                        <option value="particular">Paciente Particular</option>
+                    </select>
+
+
+                    <input type="text" id="info-extra" placeholder="Nome do Convênio (ex: Unimed)" required>
+                </div>
+
+                <button type="submit">Cadastrar Paciente</button>
+            </form>
+        </section>
+
+        <section id="estatisticas-painel" class="card">
+            Nenhum paciente cadastrado ainda.
+        </section>
+
+        <section class="card">
+            <h2>Lista de Pacientes</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Altura</th>
+                        <th>Peso</th>
+                        <th>IMC</th>
+                        <th>Classificação</th>
+                        <th>CEP / Endereço</th>
+                        <th>Resumo do Atendimento</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-paciente-corpo"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer id="rodape-prontuario"></footer>
+
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
